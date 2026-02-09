@@ -1,0 +1,26 @@
+<div class="game-container">
+    <div>
+        请选择要穿戴的装备:
+    </div>
+
+    <% var backpack = user.backpack;
+    var type = query.params;
+    var items = backpack.getItemsByType(1).filter(v => v.info.type === type);
+    %>
+    <% for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+    %>
+    <div class="row-cls">
+        <span style="margin-right: 5px;">1.</span>
+        <a
+                href="item-info?params=<%= item.id %>">
+            <%= item.info.name %>
+        </a>
+        <a
+                href="role-status?type=play.equip&params=<%= item.id %>">穿戴</a>
+
+    </div>
+    <% } %>
+
+    <%- include('./common/back') %>
+</div>

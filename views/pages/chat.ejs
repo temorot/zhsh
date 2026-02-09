@@ -1,0 +1,97 @@
+<div>
+
+    <!-- 刷新按钮 -->
+    <div style="margin: 10px 0px;">
+        <a href="/chat">刷新</a>
+    </div>
+
+    <!-- 聊天频道选择 -->
+    <div>
+        【
+        <span>
+            <a href="/chat?type=channel&channel=public" <% if (channel === 'public' ) { %>style="font-weight: bold;"
+                    <% } %>
+            >公共</a>
+            <span> . </span>
+        </span>
+        <% if (user.gang && user.gang.id) { %>
+            <span>
+            <a href="/chat?type=channel&channel=gang" <% if (channel === 'gang' ) { %>style="font-weight: bold;"
+                    <% } %>
+            >帮会</a>
+            <span> . </span>
+        </span>
+        <% } %>
+        <% if (user.team.getMyTeam(user.id)) { %>
+            <span>
+            <a href="/chat?type=channel&channel=team" <% if (channel === 'team' ) { %>style="font-weight: bold;"
+                    <% } %>
+            >队伍</a>
+            <span> . </span>
+        </span>
+        <% } %>
+        
+        <!-- 显示所有私聊会话 -->
+        <% if (typeof privateChatSessions !== 'undefined' && privateChatSessions && privateChatSessions.length > 0) { %>
+            <% privateChatSessions.forEach(function(sessionUser) { %>
+                <span>
+                    <a href="/chat?channel=private&targetUserId=<%= sessionUser.id %>"
+                       <% if (channel==='private' && targetUser && targetUser.id === sessionUser.id) { %>style="font-weight: bold;" <% } %>>与 <%= sessionUser.nickname %> 私聊</a>
+                    <span> . </span>
+                </span>
+            <% }); %>
+        <% } %>
+        
+        <!-- 如果当前有目标用户但不在会话列表中，也显示 -->
+        <% if (typeof targetUser !== 'undefined' && targetUser && 
+              (!privateChatSessions || !privateChatSessions.find(sessionUser => sessionUser.id === targetUser.id))) { %>
+            <span>
+            <a href="/chat?type=channel&channel=private&targetUserId=<%= targetUser.id %>"
+               <% if (channel === 'private' ) { %>style="font-weight: bold;"
+                    <% } %>
+            >与 <%= targetUser.nickname %> 私聊</a>
+        </span>
+        <% } %>
+        】
+    </div>
+
+    <!-- 消息列表 -->
+    <div style="margin-top: 20px; line-height: 1.6;">
+        <% if (chatMessages && chatMessages.length > 0) { %>
+            <% chatMessages.forEach(function(msg) { %>
+                <div>
+                    [<span><%= msg.channel === 'public' ? '公共' : msg.channel === 'private' ? '私聊' : msg.channel === 'gang' ? '帮会' : '队伍' %></span>]
+                    <a href="/role-status?userId=<%= msg.userId %>"
+                       style="line-height:1;margin-left: 5px;"><%= msg.user %>:</a>
+                    <span><%= msg.message %></span>
+                    <span>(<%= new Date(msg.timestamp).toLocaleString('zh-CN') %>)</span>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div>暂无聊天消息</div>
+        <% } %>
+    </div>
+
+    <!-- 发送消息区域 -->
+    <div>
+        <div>聊天内容规范</div>
+
+        <!-- 发送消息表单 -->
+        <form method="get" action="/chat">
+            <input type="hidden" name="type" value="sendChatMessage"/>
+            <input type="hidden" name="channel" value="<%= channel %>"/>
+            <% if (channel === 'private' && typeof targetUser !== 'undefined' && targetUser) { %>
+                <input type="hidden" name="targetUserId" value="<%= targetUser.id %>"/>
+            <% } %>
+            <input type="text" name="message" placeholder="请输入发送的消息" required/>
+            <div>
+                <button type="submit">发送</button>
+            </div>
+        </form>
+
+        <%- include('./common/back') %>
+    </div>
+
+    <!-- 时间显示组件 -->
+    <div></div>
+</div>

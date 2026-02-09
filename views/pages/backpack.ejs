@@ -1,0 +1,91 @@
+<div>
+
+    <% var backpack = user.backpack %>
+    <% var play = user.getPlay() %>
+    <% var type = query.type || 1 %>
+
+    <!-- 显示使用消息 -->
+    <% if (typeof result !== 'undefined' && result.message) { %>
+        <div style="color: <%= result.success ? 'green' : 'red' %>; margin-bottom: 10px;">
+            <%= result.message %>
+        </div>
+    <% } %>
+
+    <!-- 背包信息 -->
+    <div>
+        <div>
+            <span>金贝：</span><span><%= play.gold %></span>
+        </div>
+        <div>
+            <span>银贝：</span><span><%= play.showSilver %></span>
+            <span>铜币：</span><span><%= play.showCopper %></span>
+        </div>
+        <div>
+            <span>负重：（</span><span><%= backpack.weight %></span> / <span><%= backpack.maxWeight %></span>）
+        </div>
+    </div>
+
+    <!-- 物品类型选择 -->
+    <div>
+        【
+        <a href="?type=1"
+           style="margin-right: 8px;<%= (typeof type === 'undefined' || type == 1) ? 'font-weight:bold' : '' %>">装备</a>
+        <span> 丨</span>
+
+        <a href="?type=2,3,4" style="margin-right: 8px;<%= type == '2,3,4' ? 'font-weight:bold' : '' %>">药物</a>
+        <span> 丨</span>
+
+        <a href="?type=33,34" style="margin-right: 8px;<%= type == '33,34' ? 'font-weight:bold' : '' %>">材料</a>
+        <span> 丨</span>
+
+        <a href="?type=5" style="margin-right: 8px;<%= type == 5 ? 'font-weight:bold' : '' %>">宝石</a>
+        <span> 丨</span>
+
+        <a href="?type=6" style="margin-right: 8px;<%= type == 6 ? 'font-weight:bold' : '' %>">宠物</a>
+        <span> 丨</span>
+
+        <!--        <a href="?type=37" style="margin-right: 8px;<%= type == 7 ? 'font-weight:bold' : '' %>">卡片</a>
+        <span> 丨</span>
+
+        <a href="?type=38" style="margin-right: 8px;<%= type == 8 ? 'font-weight:bold' : '' %>">图纸</a>
+        <span> 丨</span>
+
+        <a href="?type=39" style="margin-right: 8px;<%= type == 9 ? 'font-weight:bold' : '' %>">礼包</a>
+        <span> 丨</span>-->
+
+        <a href="?type=10" style="<%= type == 10 ? 'font-weight:bold' : '' %>">其他</a>
+        】
+    </div>
+
+    <!-- 物品列表 -->
+    <div>
+        <%
+        var itemsToShow = backpack.items;
+        if (typeof type !== 'undefined') {
+            itemsToShow = backpack.items.filter(function (item) {
+                return String(type).split(',').includes(String(item.type));
+            });
+        }
+        %>
+        <% for (var i = 0; i < itemsToShow.length; i++) {
+            var item = itemsToShow[i]; %>
+        <div>
+            <span><%= i + 1 %></span>.
+            <a href="item-info?params=<%= item.id %>"><%= item.name %></a>
+            <% if (item.num > 1) { %>
+                <span>*<%= item.num %></span>
+            <% } %>
+            <% if (item.status === 2) { %>
+                <span style="margin-left: 5px;">(装)</span>
+            <% } %>
+            <% if ((item.type === 3 || item.type === 4) && item.num > 0) { %>
+                <a href="backpack?type=play.useItem&params=<%= item.id %>"
+                   style="margin-left: 10px; color: green;">[使用]</a>
+            <% } %>
+        </div>
+        <% } %>
+    </div>
+
+    <%- include('./common/back') %>
+
+</div>

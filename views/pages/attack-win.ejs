@@ -1,0 +1,41 @@
+<div>
+    <% var monster = user.getMonster() %>
+    <% var play = user.getPlay() %>
+    <div>
+        你战胜了<span><%= monster.winName %></span>!
+    </div>
+
+    <div>
+        <a class="link-item" href="main">继续</a>
+    </div>
+    <% if (monster.winGoods?.length > 0) { %>
+        <div>
+            <div>
+                你看到：
+                <% for (var i = 0; i < monster.winGoods.length; i++) {
+                    var item = monster.winGoods[i];
+                %>
+                <span>
+               <a href="attack-win?type=monster.pickUp&params=<%= i %>">
+                <%= item.name %>
+               </a>
+            </span>
+                <% } %>
+
+            </div>
+
+        </div>
+    <% } %>
+    <div>
+        <div>战斗胜利！</div>
+        <div class="exp-gold">
+            你获得了<span><%= monster.exp %></span>经验
+        </div>
+        <div class="exp-gold">你获得了<span><%= monster.copper %></span>铜币</div>
+    </div>
+
+    <div class="hp-display">
+        剩余体力(<span><%= play.currentHealth %> / <%= play.health %></span>)
+    </div>
+
+</div>

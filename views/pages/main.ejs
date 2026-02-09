@@ -1,0 +1,85 @@
+<div>
+    <% var play = user.getPlay() %>
+    <% var city = user.getCity() %>
+    <%= city.city %><%= city.position === '码头' ? '★' : '' %><%= city.position %>
+    <a href="/main">刷新</a>
+    <a href="/task-list">任务</a>
+    <br>
+
+    <%
+    // 获取在线用户列表
+    const onlineUsers = user.getOnlineUsersInLocation();
+    if (onlineUsers && onlineUsers.length > 0) {
+    %>
+        <div>
+            <div>附近玩家:</div>
+            <%
+                // 只显示前5个玩家
+                const displayUsers = onlineUsers.slice(0, 2);
+            displayUsers.forEach(function(onlineUser) {
+            %>
+                <a href="/role-status?userId=<%= onlineUser.id %>"><%= onlineUser.nickname || onlineUser.username %></a>
+            <% }); %>
+
+            <% if (onlineUsers.length > 2) { %>
+                <a href="/online-users">...</a>
+            <% } %>
+        </div>
+    <% } %>
+
+    你看到:<br>
+    <% var allNpcs = user.getNpc() %>
+    <% var allMonsters = user.getNpc(true) %>
+
+    <% for (let i in allNpcs) { %>
+        <% let npc = allNpcs[i] %>
+        <span>
+            <%
+                // 检查该NPC是否有可接任务或可提交任务
+                const availableTasks = user.task.getAvailableTasksForNpc(npc.name);
+                const submittableTasks = user.task.getSubmittableTasksForNpc(npc.name);
+
+            if (submittableTasks.length > 0) {
+                // 有可接任务，显示叹号图标
+            %>
+            <%- include('./assets/wen') %>
+            <% } else if (availableTasks.length > 0) {
+                // 有可提交任务，显示问号图标
+            %>
+            <%- include('./assets/tan') %>
+            <% } %>
+            <a href="<%= user.npc.getHref(npc) %>"><%= npc.name %></a>
+            <br>
+            </span>
+    <% } %>
+    <% for (let i in allMonsters) { %>
+        <% let mon = allMonsters[i] %>
+        <a href="/attack?type=monster.assault&params=<%= mon.name + "," + mon.level %>"><%= mon.name %>
+            (<%= mon.level %>
+            级)</a>
+    <% } %>
+    <br>
+    <% var dirs = user.city.getDirs() %>
+    请选择出口:<br>
+    <% for (let i in dirs) { let dir = dirs[i] %>
+    <% if(i == 2){ %>
+        <br>
+    <% } %>
+    <span>
+        <%= dir.value %>:<a href="/main?type=city.move&params=<%= dir.value %>"><%= dir.label %></a>
+    </span>
+
+    <% } %>
+
+    <br>【<a href="/city-map">城 内 地 图</a>】
+
+    <br>
+    <%= insideMapFlat[`${city.city}-${city.position}`] || `${city.city}-${city.position}` %>
+    <br>
+    <a href="/role-status">状态</a> . <a href="/backpack">物品</a> . <a href="/chat">聊天</a><br>
+    <a href="/friend">好友</a> . <a href="<%= user.gang.name ? 'my-gang' : 'gang-list' %>">帮会</a> . <a href="/team">队伍</a><br>
+    <a href="/shop?shopType=1">商城</a> . <a href="/pet">宠物</a> . <a href="/instance">副本</a><br>
+    <a href="/help">帮助</a> . <a href="/mail-list">邮件</a>
+    <%- include('./common/back') %>
+    <br>
+</div>

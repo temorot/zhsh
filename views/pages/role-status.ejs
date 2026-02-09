@@ -1,0 +1,219 @@
+<div>
+    <div>
+
+        <% var play = targetUser.getPlay() %>
+        <% var playStatus = play.getStatus() %>
+        <!-- 基本信息 -->
+        <div style="width: 80px;height: 80px;" class="avatar-svg">
+            <%- targetUser.avatar || user.avatar %>
+        </div>
+        <div>
+            昵称:<span style="font-family: 'Noto Sans SC', sans-serif;"><%= targetUser.nickname %></span>
+            <% if (!isSelf) { %>
+                <a href="/friend?userId=<%= targetUser.id %>&action=add">加好友</a>
+                <a href="/chat?channel=private&targetUserId=<%= targetUser.id %>">私聊</a>
+                <!--         <a href="/attack?targetUserId=<%= targetUser.id %>&type=monster.attackUser">攻击</a>-->
+                <a href="/select-item?targetUserId=<%= targetUser.id %>">送物品</a>
+            <% } %>
+        </div>
+        <div>
+            角色ID:<span><%= targetUser.id %></span>
+        </div>
+        <div>
+            个性签名:<span>暂无</span>
+        </div>
+        <div>
+            婚姻:
+            <span><%= targetUser.getMarriageStatus ? targetUser.getMarriageStatus() : '单身' %></span>
+        </div>
+        <div>
+            宠物:
+            <% const pets = targetUser.petManager ? targetUser.petManager.getUserPets() : []; %>
+            <% const activePet = pets.find(pet => pet.isFighting) || (pets.length > 0 ? pets[0] : null); %>
+            <a><%= activePet ? activePet.name : '无' %></a>
+
+        </div>
+        <div>
+            等级:<span><%= play.level %></span>级（<span>男</span>性）
+        </div>
+
+        <div>
+            经验:<span><%= play.exp %>/<%= exp[play.level] %></span>
+
+        </div>
+
+        <div>
+            体力:<span><%= play.currentHealth %></span> /
+            <span><%= play.health %></span><span>(体力宝剩余：<span><%= playStatus.currentStaminaAllHp %></span>)</span>
+        </div>
+        <div>
+            攻击:<span><span><%= play.attack %></span></span>-<span><%= play.maxAttack %></span>
+
+        </div>
+        <div>
+            防御:<span><%= play.defense %></span>
+
+        </div>
+        <div>
+            敏捷:<span><%= play.agility %></span>
+        </div>
+        <div>
+            士气:<span><%= play.morale %></span>
+        </div>
+        <div>
+            负面状态：<span
+                    style="color: #dd9f41"><%= Object.entries(play.statusEffects || {}).filter(([key, value]) => value && value !== 0).map(([key, value]) => {
+                    const statusMap = {
+                        slow: '缓慢',
+                        weak: '虚弱',
+                        curse: '诅咒',
+                        depressed: '沮丧',
+                        poison: '中毒',
+                        paralysis: '麻痹'
+                    };
+                    return statusMap[key] + (typeof value === 'number' && value > 0 ? `(${value}回合)` : '');
+                }).join(', ') || '无' %></span>
+        </div>
+        <div>
+            罪恶值:<span style="color: green;"><%= play.reputation || 0 %></span>
+        </div>
+
+        <div>
+            金币:<span><%= playStatus.gold %></span>
+        </div>
+        <div>
+            银币:<span><%= playStatus.showSilver %></span>
+        </div>
+        <div>
+            铜币:<span><%= playStatus.showCopper %></span>
+        </div>
+
+        <!-- 装备信息 -->
+        <% var equip = targetUser.getEquipment() %>
+        <div>
+            <div>
+                武器:
+                <% if(equip.weapon) { %>
+                    <a href="item-info?params=<%= equip.weapon.id %>"><%= equip.weapon.name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=1">穿戴</a>
+                <% } %>
+            </div>
+            <div>
+                副手:
+                <% if(equip.offhand) { %>
+                    <a href="item-info?params=<%= equip.offhand.id %>"><%= equip.offhand.name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=7">穿戴</a>
+                <% } %>
+            </div>
+            <div>
+                头饰:
+                <% if(equip.headgear) { %>
+                    <a href="item-info?params=<%= equip.headgear.id %>"><%= equip.headgear.name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=2">穿戴</a>
+                <% } %>
+            </div>
+            <div>
+                衣服:
+                <% if(equip.clothes) { %>
+                    <a href="item-info?params=<%= equip.clothes.id %>"><%= equip.clothes.name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=3">穿戴</a>
+                <% } %>
+            </div>
+            <div>
+                腰带:
+                <% if(equip.belt) { %>
+                    <a href="item-info?params=<%= equip.belt.id %>"><%= equip.belt.name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=4">穿戴</a>
+                <% } %>
+            </div>
+            <div>
+                鞋子:
+                <% if(equip.shoes) { %>
+                    <a href="item-info?params=<%= equip.shoes.id %>"><%= equip.shoes.name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=5">穿戴</a>
+                <% } %>
+            </div>
+            <div>
+                佩戴:
+
+                <% if(equip.accessories[0]) { %>
+                    <a href="item-info?params=<%= equip.accessories[0].id %>"><%= equip.accessories[0].name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if(equip.accessories[1]) { %>
+                    <a href="item-info?params=<%= equip.accessories[1].id %>"><%= equip.accessories[1].name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if(equip.accessories[2]) { %>
+                    <a href="item-info?params=<%= equip.accessories[2].id %>"><%= equip.accessories[2].name %></a>
+                <% } else { %>
+                    <span>无</span>
+                <% } %>
+                <% if (isSelf) { %>
+                    <a href="equip-item?params=6">穿戴</a>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- 套装信息 -->
+        <div style="margin: 0;">
+            套装:
+            <% const activeSets = play.getActiveSets(); %>
+            <% if (activeSets.length > 0) { %>
+                <% activeSets.forEach(set => { %>
+                    <span>
+                        <span><%= set.name %></span>
+                        (<span><%= set.equippedCount %>/<%= set.totalCount %></span>)
+                        <% if (set.bonusLevel > 0) { %>
+                            <span style="color: #21ba45;">[激活 <%= set.bonusLevel %>件套属性]</span>
+                        <% } %>
+                    </span>
+                <% }); %>
+            <% } else { %>
+                <span>无</span>
+            <% } %>
+        </div>
+
+        <% if (isSelf) { %>
+            <div>
+                <a href="special-attributes">特性</a>
+                <a href="ships">船队</a>
+                <div class="row-cls">
+                    <a class="link-item" href="backpack">背包</a>
+                </div>
+                <div class="row-cls">
+                    <a class="link-item" href="mail-list">邮箱</a>
+                </div>
+            </div>
+        <% } %>
+
+        <%- include('./common/back') %>
+
+    </div>
+</div>

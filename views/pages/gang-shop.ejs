@@ -1,0 +1,46 @@
+<div>
+    <!-- 错误信息显示 -->
+
+    <% if (typeof gangInfo !== 'undefined' && gangInfo && gangInfo.id) { %>
+        <!-- 货币信息 -->
+        <div>
+            <div>金贝: <span>0</span></div>
+            <div>
+                银贝: <span>1114</span>
+                <a>兑换银贝</a>
+            </div>
+            <div>铜币: <span>16073</span></div>
+        </div>
+
+        <% if (typeof shopItems !== 'undefined' && shopItems && shopItems.length > 0) { %>
+            <!-- 商品列表 -->
+            <div>
+                <% shopItems.forEach(function(item, index) { %>
+                    <div>
+                        <span style="margin-right: 5px;"><%= index + 1 %>.</span>
+                        <% if (item.image) { %>
+                            <img src="<%= item.image %>" style="width: 20px; height: 20px;">
+                        <% } %>
+                        <a><%= item.name %></a>
+                        <span style="margin-left: 5px;">(<%= item.level %>级)</span>
+                        <span style="margin-left: 10px;">(<%= item.price %>帮贡)</span>
+
+                        <!-- 🔑 每月限购信息 -->
+                        <span>每月限购(0/<%= item.monthlyLimit %>)</span>
+
+                        <!-- 🔑 购买按钮 - 根据限购情况显示 -->
+                        <span>
+                            <a href="/gang-shop?type=buyGangItem&params=<%= item.id %>" style="margin-left: 10px;">购买</a>
+                        </span>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div>商店暂无商品</div>
+        <% } %>
+    <% } else { %>
+        <div>您还没有加入任何帮会</div>
+    <% } %>
+
+    <%- include('./common/back') %>
+</div>

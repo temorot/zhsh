@@ -1,0 +1,25 @@
+<div>
+    <div>【发起求婚】</div>
+    
+    <% if (typeof message !== 'undefined' && message) { %>
+        <div style="color: <%= message.type === 'success' ? 'green' : 'red' %>;">
+            <%= message.text %>
+        </div>
+    <% } %>
+
+    <% if (typeof friends !== 'undefined' && friends && friends.length > 0) { %>
+        <div>
+            请选择要求婚的好友：
+            <% friends.forEach(function(friend) { %>
+                <div style="padding: 10px 0;">
+                    <div><span><%= friend.nickname %></span></div>
+                    <div><a href="/marriage?type=propose&targetUserId=<%= friend.id %>">求婚</a></div>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div>暂无可求婚的好友</div>
+    <% } %>
+
+    <%- include('./common/back') %>
+</div>

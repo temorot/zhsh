@@ -1,0 +1,50 @@
+<div>
+    <div>
+        【装备强化】
+    </div>
+
+    <% var play = user.getPlay(); %>
+    <% var backpack = user.backpack; %>
+    
+    <!-- 显示背包中的装备 -->
+    <div style="margin-top: 10px;">
+        <div>
+            <% 
+            // 从背包中筛选出装备
+            var equipmentItems = [];
+            backpack.items.forEach(function(item, index) {
+                if (item.type === 1) { // 装备类型
+                    equipmentItems.push({
+                        item: item,
+                        id: item.id // 背包中的ID
+                    });
+                }
+            });
+            %>
+            
+            <% if (equipmentItems.length === 0) { %>
+            <div>背包中没有可强化的装备。</div>
+            <% } else { %>
+                <% equipmentItems.forEach(function(eq, i) { %>
+                <div>
+                    <span><%= i+1 %>.</span>
+                    <span>
+                        <span><%= eq.item.name %>(<%= eq.item.info.level %>级)</span>
+                    </span>
+                    
+                    <!-- 显示当前强化等级 -->
+                    <span style="margin-left: 5px;">
+                        [+<%= eq.item.info.strengthenLevel || 0 %>]
+                    </span>
+
+                    <a style="margin-left: 5px;" href="equip-strengthen-info?itemId=<%= eq.id %>">
+                        强化
+                    </a>
+                </div>
+                <% }); %>
+            <% } %>
+        </div>
+    </div>
+
+    <%- include('./common/back') %>
+</div>

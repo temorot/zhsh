@@ -1,0 +1,23 @@
+<div>
+    <% user.fish.clear() %>
+    <% user.trial.levelTrial() %>
+    <% user.sailing.clear() %>
+    <div>
+        你被<%= monsterName %>狠狠教训了一顿!
+    </div>
+    <div>
+        丢失铜贝:500
+    </div>
+    <div>
+        丢失补给:<%= lostSupplies || 0 %>
+    </div>
+    <div>
+        士气减少:7
+    </div>
+    <div>
+        被好心人救回了城里
+    </div>
+    <div>
+        <a href="main">继续</a>
+    </div>
+</div>

@@ -1,0 +1,123 @@
+<div>
+    <div>
+        【宠物信息】
+    </div>
+
+    <!-- 宠物列表 - 顶部显示 -->
+    <div>
+        <div>
+            <div>
+                <% if (typeof pets !== 'undefined' && pets && pets.length > 0) { %>
+                    <% pets.forEach(function(pet, index) { %>
+                        <a href="pet?petIndex=<%= index %>">
+                            <span><%= pet.name %>(<%= pet.level %>级)</span>
+                            <% if (pet.isFighting) { %>
+                                <span>已出战</span>
+                            <% } else { %>
+                                <span></span>
+                            <% } %>
+                        </a>
+                    <% }); %>
+                <% } else { %>
+                    <div>暂无宠物</div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <!-- 宠物详情区域 -->
+    <div>
+        <% const current = (typeof pets !== 'undefined' && pets && typeof query !== 'undefined' && typeof query.petIndex !== 'undefined' && pets[query.petIndex]) ? pets[query.petIndex] : (typeof selectedPet !== 'undefined' ? selectedPet : null); %>
+        <% if (current) { %>
+            <div style="margin-bottom: 5px;">
+                <img/>
+            </div>
+            <div>
+                名称:<span><%= current.name %></span>
+                <% if (current.isFighting) { %>
+                    <a href="pet?type=petManager.rest">
+                        <span>休息</span>
+                    </a>
+                <% } else { %>
+                    <a href="pet?type=petManager.fight&params=<%= query.petIndex || 0 %>">
+                        <span>出战</span>
+                    </a>
+                <% } %>
+            </div>
+            <div>
+                <span><%= current.name %>:<%= current.description || "暂无描述" %></span>
+            </div>
+            <div>
+                等级:<span><%= current.level %></span>
+            </div>
+            <div>
+                资历:<span><%= current.qualification || "普通" %></span>
+                <a>重置(3金贝)</a>
+            </div>
+            <div>
+                天赋:<span><%= current.talent || "普通" %></span>
+            </div>
+            <div>
+                经验:<span><%= current.exp || 0 %> / <%= ((current.level + 1) * 100 + 100) %></span>
+                <a href="pet-tool?action=grow">成长</a>
+            </div>
+            <div>
+                属性:
+                <span>攻：<%= current.attack || 0 %> 防：<%= current.defense || 0 %> 敏：<%= current.agility || 0 %></span>
+            </div>
+            <div>
+                饱食:<span><%= current.hunger || 0 %> / 1000</span>
+                <a href="pet-tool?action=feed">喂食</a>
+            </div>
+            <div>
+                清洁:<span><%= current.cleanliness || 0 %> / 1000</span>
+                <a href="pet-tool?action=clean">清洁</a>
+            </div>
+            <div>
+                心情:<span><%= current.mood || 0 %> / 1000</span>
+            </div>
+            <div>
+                天赋技能：
+                <% if (current.skills && current.skills.length > 0) { %>
+                    <% current.skills.forEach(function(skill) { %>
+                        <div><%= skill %></div>
+                    <% }); %>
+                <% } else { %>
+                    <div>无</div>
+                <% } %>
+            </div>
+
+            <div>
+                <div>
+                    是否绑定：<span><%= current.isBound ? '是' : '否' %></span>
+                    <a href="pet?type=petManager.toggleBind"><%= current.isBound ? '解除绑定' : '绑定' %></a>
+                </div>
+                <div>
+                    <a href="pet?type=petManager.discard">丢弃</a>
+                </div>
+                <div>
+                    <a>发布交易</a>
+                </div>
+            </div>
+        <% } else { %>
+            <div>请选择一只宠物查看详细信息</div>
+        <% } %>
+    </div>
+
+    <!-- 宠物说明 -->
+    <div>
+        宠物说明:
+        <div>
+            1.宠物自动成长消耗清洁和饱食值。直到任意一项为0,则停止成长。同时强制进入休息状态。
+        </div>
+        <div>
+            2.宠物自动修炼技能消耗清洁和饱食值。直到任意一项为0,则停止修炼。休息状态的宠物不增加技能点。
+        </div>
+    </div>
+
+    <div>
+        <a href="pet-hatch">孵化栏</a>
+    </div>
+
+    <%- include('./common/back') %>
+</div>

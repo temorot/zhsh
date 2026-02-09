@@ -1,0 +1,40 @@
+<div>
+    <div>
+        <div>
+            【宠物蛋】
+        </div>
+    </div>
+
+    <div>
+        <div>
+            <div>
+                <span>普通宠物蛋</span>
+                <span>*<%= normalEggs || 0 %></span>
+                <div>
+                    孵化花费：<span>1000</span>
+                    <span>铜币</span>
+                    <a href="pet-hatch?type=petManager.hatch&params=normal">
+                        孵化
+                    </a>
+                </div>
+            </div>
+            <div>
+                <span>远古宠物蛋</span>
+                <span>*<%= ancientEggs || 0 %></span>
+                <div>
+                    孵化花费：<span>500000</span>
+                    <span>铜币</span>
+                    <a href="pet-hatch?type=petManager.hatch&params=ancient">
+                        孵化
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <span>宠物蛋获取途径:牛头山怪物掉落,主线任务赠送,商城购买,交易获取,活动奖励。</span>
+    </div>
+
+    <%- include('./common/back') %>
+</div>

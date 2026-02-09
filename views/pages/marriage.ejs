@@ -1,0 +1,66 @@
+<div>
+    <div>证婚人： 今日以红花艳蕊相示，定将沥心相待意中人，不惧千难万险忠心不渝，携手相伴白头一生无悔。</div>
+    
+    <div style="margin: 15px 0;">
+        <div><a href="/marriage-propose">发起求婚</a></div>
+        <div><a href="/marriage-banquet">参加婚宴</a></div>
+        <div><a href="/marriage-wedding">举办婚宴</a></div>
+        <div><a href="/marriage-divorce">强制离婚</a></div>
+        <div><a href="/marriage-proposal">求婚信息</a></div>
+        <div><a href="/marriage-info">婚姻说明</a></div>
+    </div>
+
+    <% if (typeof marriageInfo !== 'undefined' && marriageInfo) { %>
+        <div>
+            【婚姻状态】
+            <div>您已与 <%= marriageInfo.user1_id == user.id ? marriageInfo.user2_nickname : marriageInfo.user1_nickname %> 结为夫妻</div>
+        </div>
+    <% } %>
+
+    <% if (typeof receivedProposals !== 'undefined' && receivedProposals && receivedProposals.length > 0) { %>
+        <div>
+            【收到的求婚申请】
+            <% receivedProposals.forEach(function(proposal) { %>
+                <div style="padding: 5px 0;">
+                    <span><%= proposal.proposer_nickname %></span>
+                    <a href="/marriage-proposal?action=accept&proposalId=<%= proposal.id %>">接受</a>
+                    <a href="/marriage-proposal?action=reject&proposalId=<%= proposal.id %>">拒绝</a>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div>收到的求婚申请：暂无求婚申请</div>
+    <% } %>
+
+    <div>
+        【进行中的婚宴】
+        暂无进行中的婚宴
+    </div>
+
+    <% if (typeof sentProposals !== 'undefined' && sentProposals && sentProposals.length > 0) { %>
+        <div>
+            【已发送的求婚申请】
+            <% sentProposals.forEach(function(proposal) { %>
+                <div style="padding: 5px 0;">
+                    <span>向 <%= proposal.proposee_nickname %> 发起的求婚申请</span>
+                </div>
+            <% }); %>
+        </div>
+    <% } %>
+
+    <% if (typeof eligibleFriends !== 'undefined' && eligibleFriends && eligibleFriends.length > 0) { %>
+        <div>
+            【可求婚的好友列表】
+            <% eligibleFriends.forEach(function(friend) { %>
+                <div style="padding: 5px 0;">
+                    <span><%= friend.nickname %></span>
+                    <a href="/marriage-propose?action=propose&friendId=<%= friend.id %>">求婚</a>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div>可求婚的好友列表：暂无可求婚的好友（需要亲密度≥700且对方未有伴侣）</div>
+    <% } %>
+
+    <%- include('./common/back') %>
+</div>

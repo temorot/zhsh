@@ -1,0 +1,17 @@
+<div class="wap_class">
+    城内地图:
+    <% var maps = user.city.getInsideMap() %>
+    <br>
+
+    <% for (let i in maps) { let m = maps[i] %>
+    <% if(i > 0 && i % 3 == 0){ %>
+        <br>
+    <% } %>
+    <a href="/main?type=city.moveToPosition&params=<%= m %>"><%= m === '码头' ? '★' : '' %><%= m %></a>
+    <% } %>
+    <br>
+
+    <%- include('./common/back') %>
+    <br>
+    威尼斯
+</div>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>test</title>
+    <%- include('./assets/font') %>
+    <style>
+        body {
+            font-size: 17px;
+            line-height: 26px;
+        }
+
+        a {
+            color: blue;
+            margin: 3px 8px 3px 0;
+        }
+
+        /* 任务图标闪烁动画 */
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .task-icon {
+            width: 1em;
+            height: 1em;
+            vertical-align: middle;
+            margin-left: 5px;
+            animation: blink 2s infinite;
+        }
+    </style>
+</head>
+<body>
+<% if (typeof tip !== "undefined" && tip && !['diving', 'voyage'].includes(page)) { %>
+    <div>
+        <%= tip %>
+    </div>
+<% } %>
+<%- include(`./pages/${page}`) %>
+</body>
+</html>
